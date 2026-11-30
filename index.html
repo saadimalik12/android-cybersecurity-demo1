@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Lab Demo</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+
+<style>
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #1e293b;
+    padding: 22px;
+    border-radius: 12px;
+}
+button {
+    padding: 12px;
+    margin: 6px 0;
+    width: 100%;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+}
+textarea, input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 7px;
+}
+#result {
+    overflow-wrap: anywhere;
+    background: #0f172a;
+    padding: 12px;
+    border-radius: 7px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Cybersecurity Lab</h2>
+<p>Safe Encryption & Recovery Demonstration</p>
+
+<label>Sample text</label>
+<textarea id="sample" rows="3">This is a harmless Android security lab test.</textarea>
+
+<label>Demo password</label>
+<input id="password" type="password"
+placeholder="Enter a demo password">
+
+<button onclick="encryptText()">Encrypt Sample</button>
+<button onclick="decryptText()">Recover Sample</button>
+
+<h3>Result</h3>
+<div id="result">Waiting for test...</div>
+
+</div>
+
+<script>
+let encryptedData = null;
+
+function encryptText() {
+    const sample = document.getElementById("sample").value;
+    const password = document.getElementById("password").value;
+
+    if (!sample || !password) {
+        alert("Enter sample text and password.");
+        return;
+    }
+
+    encryptedData = CryptoJS.AES.encrypt(
+        sample, password
+    ).toString();
+
+    document.getElementById("result").textContent =
+        "Encrypted sample:\n" + encryptedData;
+}
+
+function decryptText() {
+    const password = document.getElementById("password").value;
+
+    if (!encryptedData || !password) {
+        alert("Encrypt a sample and enter your password first.");
+        return;
+    }
+
+    try {
+        const bytes = CryptoJS.AES.decrypt(
+            encryptedData, password
+        );
+
+        const original = bytes.toString(CryptoJS.enc.Utf8);
+
+        if (!original) {
+            throw new Error("Invalid password");
+        }
+
+        document.getElementById("result").textContent =
+            "Recovered sample:\n" + original;
+
+    } catch (error) {
+        document.getElementById("result").textContent =
+            "Recovery failed. Check your password.";
+    }
+}
+</script>
+
+</body>
+</html>
